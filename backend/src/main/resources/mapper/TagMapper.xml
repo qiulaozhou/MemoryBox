@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.memorybox.module.diary.mapper.TagMapper">
+
+    <resultMap id="TagWithCountMap" type="com.memorybox.module.diary.entity.Tag">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="name" column="name"/>
+        <result property="color" column="color"/>
+        <result property="icon" column="icon"/>
+        <result property="sortOrder" column="sort_order"/>
+        <result property="isPreset" column="is_preset"/>
+        <result property="diaryCount" column="diary_count"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="selectUserTagsWithCount" resultMap="TagWithCountMap">
+        SELECT t.*,
+               COUNT(DISTINCT d.id) as diary_count
+        FROM tags t
+        LEFT JOIN diary_tags dt ON t.id = dt.tag_id
+        LEFT JOIN diaries d ON dt.diary_id = d.id AND d.deleted_at IS NULL
+        WHERE t.user_id = #{userId}
+        GROUP BY t.id
+        ORDER BY t.sort_order ASC, t.created_at DESC
+    </select>
+
+    <select id="selectAdminTagPage" resultType="com.memorybox.module.admin.dto.AdminTagResponse">
+        SELECT
+            t.id AS id,
+            t.user_id AS userId,
+            u.nickname AS userNickname,
+            t.name AS name,
+            t.color AS color,
+            t.icon AS icon,
+            t.sort_order AS sortOrder,
+            t.is_preset AS isPreset,
+            COUNT(DISTINCT d.id) AS diaryCount,
+            t.created_at AS createdAt,
+            t.updated_at AS updatedAt
+        FROM tags t
+        LEFT JOIN users u ON u.id = t.user_id
+        LEFT JOIN diary_tags dt ON dt.tag_id = t.id
+        LEFT JOIN diaries d ON d.id = dt.diary_id AND d.deleted_at IS NULL
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    t.name LIKE CONCAT('%', #{keyword}, '%')
+                    OR t.icon LIKE CONCAT('%', #{keyword}, '%')
+                    OR u.nickname LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+            <if test="userId != null">
+                AND t.user_id = #{userId}
+            </if>
+            <if test="isPreset != null">
+                AND t.is_preset = #{isPreset}
+            </if>
+        </where>
+        GROUP BY t.id
+        ORDER BY t.created_at DESC, t.id DESC
+    </select>
+
+    <select id="selectAdminTagById" resultType="com.memorybox.module.admin.dto.AdminTagResponse">
+        SELECT
+            t.id AS id,
+            t.user_id AS userId,
+            u.nickname AS userNickname,
+            t.name AS name,
+            t.color AS color,
+            t.icon AS icon,
+            t.sort_order AS sortOrder,
+            t.is_preset AS isPreset,
+            COUNT(DISTINCT d.id) AS diaryCount,
+            t.created_at AS createdAt,
+            t.updated_at AS updatedAt
+        FROM tags t
+        LEFT JOIN users u ON u.id = t.user_id
+        LEFT JOIN diary_tags dt ON dt.tag_id = t.id
+        LEFT JOIN diaries d ON d.id = dt.diary_id AND d.deleted_at IS NULL
+        WHERE t.id = #{id}
+        GROUP BY t.id
+    </select>
+
+</mapper>

@@ -1,0 +1,76 @@
+server:
+  port: 8081
+
+# 敏感配置通过环境变量注入；本地开发可复制 application-local.example.yml 为 application-local.yml（已被 git 忽略）
+spring:
+  config:
+    import: optional:classpath:application-local.yml
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/memory_box?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  Jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+  servlet:
+    multipart:
+      max-file-size: 10MB              # 最大文件大小
+      max-request-size: 50MB           # 最大请求大小
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl   # 控制台输出 SQL（仅开发用）
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: deletedAt      # 逻辑删除字段
+      logic-delete-value: NOW()          # 删除时写入当前时间
+      logic-not-delete-value: "null"     # 未删除为 null
+
+# JWT 配置
+jwt:
+  secret: ${JWT_SECRET:}               # 必填，至少 32 个字符
+  access-token-expiration: 7200        # Access Token 有效期 2 小时（秒）
+  refresh-token-expiration: 2592000    # Refresh Token 有效期 30 天（秒）
+
+# 日记内容加密密钥（与 JWT 密钥分开，更换会导致已加密日记无法解密）
+diary:
+  crypto-key: ${DIARY_CRYPTO_KEY:}     # 必填，至少 32 个字符
+
+# 文件上传配置
+upload:
+  path: ${UPLOAD_PATH:uploads}                         # 文件上传路径
+  base-url: ${UPLOAD_BASE_URL:http://localhost:8081}   # 文件访问基础URL
+
+ai:
+  base-url: https://open.bigmodel.cn/api/paas/v4
+  api-key: ${AI_API_KEY:}
+  model: glm-4-flash   # 免费，够用
+  embedding-model: embedding-3
+
+logging:
+  level:
+    com.memorybox: debug
+    org.springframework.security: info
+aliyun:
+  sms:
+    enabled: ${ALIYUN_SMS_ENABLED:false}   # false 时验证码只打印到日志，便于本地开发
+    endpoint: ${ALIYUN_SMS_ENDPOINT:dysmsapi.aliyuncs.com}
+    verify-endpoint: ${ALIYUN_SMS_VERIFY_ENDPOINT:dypnsapi.aliyuncs.com}
+    api-mode: ${ALIYUN_SMS_API_MODE:AUTO}
+    region-id: ${ALIYUN_SMS_REGION_ID:cn-hangzhou}
+    country-code: ${ALIYUN_SMS_COUNTRY_CODE:86}
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+    sign-name: ${ALIYUN_SMS_SIGN_NAME:}
+    template-code:
+      register: ${ALIYUN_SMS_TEMPLATE_REGISTER:100001}
+      reset-password: ${ALIYUN_SMS_TEMPLATE_RESET_PASSWORD:100003}
+    template-param:
+      code-key: ${ALIYUN_SMS_TEMPLATE_CODE_KEY:code}
+      validity-key: ${ALIYUN_SMS_TEMPLATE_VALIDITY_KEY:min}
+      validity-value: ${ALIYUN_SMS_TEMPLATE_VALIDITY_VALUE:5}
