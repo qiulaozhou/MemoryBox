@@ -1,7 +1,7 @@
 -- ============================================================
 -- 记忆盒子 Memory Box 全量建表脚本（新环境只需执行本文件）
 -- 适用：MySQL 8.0+（全文索引依赖 ngram 分词器）
--- 说明：backend 目录下其他 *.sql 为历史增量迁移，仅用于升级旧库
+-- 说明：已有旧库（2026-03 版本结构）请执行同目录下的 upgrade_v1.4.sql
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS `memory_box` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

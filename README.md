@@ -24,7 +24,7 @@
 
 ```text
 MemoryBox/
-├─ backend/   # 后端服务（REST API）
+├─ backend/   # 后端服务（REST API），建表脚本在 backend/db/
 ├─ web/       # Web 端（用户端 + 管理后台）
 └─ app/       # 移动端（Expo）
 ```
@@ -40,7 +40,7 @@ MemoryBox/
 ### 1. 初始化数据库
 
 ```bash
-mysql -u root -p < backend/schema.sql
+mysql -u root -p < backend/db/schema.sql
 ```
 
 ### 2. 配置并启动后端
@@ -97,7 +97,7 @@ UPDATE users SET role = 'ADMIN' WHERE email = 'your@email.com';
 
 ## 数据库升级
 
-`backend/schema.sql` 用于新建数据库。`backend` 目录下其余 `*.sql` 为历史增量迁移，仅用于升级旧版本数据库（升级到当前版本需执行 `backend/升级SQL_v1.4.sql`）。
+`backend/db/schema.sql` 用于新建数据库；已有的旧版本数据库执行 `backend/db/upgrade_v1.4.sql` 升级到当前结构。
 
 ## License
 

@@ -1,16 +1,39 @@
-# React + Vite
+# MemoryBox Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+MemoryBox Web 端，包含用户端与管理后台，基于 React + Vite。
 
-Currently, two official plugins are available:
+## 技术栈
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19、Vite 7
+- Ant Design 6
+- ECharts（统计图表）
+- Axios
 
-## React Compiler
+## 开发
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+访问 `http://localhost:5173`。API 地址默认为 `http://localhost:8081/api/v1`，可在 `web/.env.local` 中通过 `VITE_API_BASE_URL` 修改。
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 脚本
+
+| 命令 | 说明 |
+|---|---|
+| `npm run dev` | 启动开发服务器 |
+| `npm run build` | 构建生产包到 `dist/` |
+| `npm run preview` | 本地预览生产包 |
+| `npm run lint` | 代码检查 |
+
+## 目录结构
+
+```text
+web/src/
+├─ pages/        # 页面（含 admin/ 管理后台）
+├─ components/   # 布局与通用组件
+├─ services/     # 接口请求
+├─ lib/          # http 封装、登录态存储等
+└─ constants/    # 常量
+```
