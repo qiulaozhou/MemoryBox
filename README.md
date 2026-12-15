@@ -52,7 +52,7 @@ cd backend
 mvn spring-boot:run
 ```
 
-服务默认运行在 `http://localhost:8081`。
+服务默认运行在 `http://localhost:8081`，接口文档（Swagger UI）在 `http://localhost:8081/swagger-ui.html`。
 
 ### 3. 启动 Web
 
@@ -94,6 +94,7 @@ UPDATE users SET role = 'ADMIN' WHERE email = 'your@email.com';
 | `AI_API_KEY` | 智谱 AI API Key | 使用 AI 功能时 |
 | `UPLOAD_PATH` / `UPLOAD_BASE_URL` | 上传目录与访问地址 | 否 |
 | `ALIYUN_SMS_ENABLED` / `ALIYUN_ACCESS_KEY_ID` / `ALIYUN_ACCESS_KEY_SECRET` / `ALIYUN_SMS_SIGN_NAME` | 阿里云短信；未开启时验证码输出到后端日志 | 否 |
+| `SPRINGDOC_ENABLED` | 是否开启接口文档，默认 `true`，生产环境建议关闭 | 否 |
 
 ## 数据库升级
 

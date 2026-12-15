@@ -56,6 +56,13 @@ logging:
   level:
     com.memorybox: debug
     org.springframework.security: info
+
+# 接口文档：/swagger-ui.html，生产环境可设 SPRINGDOC_ENABLED=false 关闭
+springdoc:
+  api-docs:
+    enabled: ${SPRINGDOC_ENABLED:true}
+  swagger-ui:
+    enabled: ${SPRINGDOC_ENABLED:true}
 aliyun:
   sms:
     enabled: ${ALIYUN_SMS_ENABLED:false}   # false 时验证码只打印到日志，便于本地开发

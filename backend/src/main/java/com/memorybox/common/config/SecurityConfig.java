@@ -33,6 +33,10 @@ public class SecurityConfig {
             "/api/v1/auth/forgot-password",
             "/api/v1/auth/reset-password",
             "/uploads/**",
+            // 接口文档（可通过 SPRINGDOC_ENABLED=false 关闭）
+            "/swagger-ui.html",
+            "/swagger-ui/**",
+            "/v3/api-docs/**",
     };
 
     @Bean
